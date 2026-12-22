@@ -1,0 +1,88 @@
+/* Hallmark v2.0.0 | genre: modern-minimal | theme: wayfind (platform) | dealt: 1/3, seed single-notice-server-down-25fe·50cca587·2026-12-22·r0 | signature: HTTP 503 ink plate */
+/* critique: Single-screen Wayfind maintenance notice with zero invented telemetry, square 2px ink borders, and cobalt/amber signage hierarchy. */
+/* waive 64: Chivo Mono is the Wayfind theme's display and body face throughout. */
+
+@import "tailwindcss";
+
+@theme {
+  --color-paper: oklch(95.5% 0.006 250);
+  --color-paper-2: oklch(91% 0.009 250);
+  --color-paper-3: oklch(99.5% 0.005 250);
+  --color-ink: oklch(16% 0.014 262);
+  --color-ink-2: oklch(29% 0.014 262);
+  --color-muted: oklch(47% 0.016 260);
+  --color-rule: oklch(80% 0.011 250);
+  --color-ink-rule: oklch(34% 0.014 262);
+  --color-ink-muted: oklch(76% 0.012 250);
+  --color-accent: oklch(51% 0.22 264);
+  --color-accent-hover: oklch(44% 0.22 264);
+  --color-accent-2: oklch(81% 0.16 82);
+  --color-accent-ink: oklch(99.5% 0.003 250);
+  --color-focus: oklch(51% 0.22 264);
+  --font-display: "Chivo Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-body: "Chivo Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --tracking-display: -0.03em;
+}
+
+@layer base {
+  html {
+    scrollbar-color: var(--color-ink) var(--color-paper);
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: var(--tracking-display);
+    overflow-wrap: break-word;
+    text-wrap: balance;
+    min-width: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent-2);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.btn-wayfind {
+  transition-property: background-color, color, border-color, transform;
+  transition-duration: 80ms;
+  transition-timing-function: steps(1);
+}
+
+.btn-wayfind:active {
+  transform: translateY(1px);
+}
+
+.btn-wayfind:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
